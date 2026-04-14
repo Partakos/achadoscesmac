@@ -13,4 +13,4 @@
 - [x] Refinar layout visual e componentes reutilizáveis
 - [x] Atualizar branding do aplicativo com ícone próprio
 - [x] Validar tipagem, lint e testes essenciais
-- [ ] Salvar checkpoint final e orientar publicação/apresentação
+- [x] Salvar checkpoint final e orientar publicação/apresentação
