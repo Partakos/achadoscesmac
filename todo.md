@@ -15,3 +15,7 @@
 - [x] Validar tipagem, lint e testes essenciais
 - [x] Salvar checkpoint final e orientar publicação/apresentação
 - [x] Conectar persistência local para manter cadastros entre sessões
+- [x] Gerar roteiro de apresentação de 3 a 5 minutos para o professor
+- [x] Orientar execução local do projeto no Android Studio e emulador Android
+- [x] Diagnosticar arquivo enviado e orientar execução no emulador do Android Studio
+- [x] Corrigir ausência de layout/estilização no app Android em execução local
