@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { router } from "expo-router";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Location from "expo-location";
 
@@ -8,6 +9,8 @@ import { ScreenContainer } from "@/components/screen-container";
 import { TextField } from "@/components/text-field";
 import { categories } from "@/data/mock-items";
 import { itemSchema } from "@/lib/validation/forms";
+import { useItems } from "@/providers/items-provider";
+import { useSession } from "@/providers/session-provider";
 
 type Coordinates = {
   latitude: number;
@@ -22,11 +25,14 @@ const styles = StyleSheet.create({
 
 export default function CreateScreen() {
   const cameraRef = useRef<CameraView | null>(null);
+  const { addItem } = useItems();
+  const { user } = useSession();
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const [showCamera, setShowCamera] = useState(false);
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null);
   const [coordinates, setCoordinates] = useState<Coordinates | null>(null);
   const [loadingLocation, setLoadingLocation] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     title: "",
     category: "",
@@ -93,7 +99,7 @@ export default function CreateScreen() {
     }
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     const result = itemSchema.safeParse(form);
 
     if (!result.success) {
@@ -109,17 +115,33 @@ export default function CreateScreen() {
       return;
     }
 
-    setErrors({});
-    Alert.alert(
-      "Cadastro realizado",
-      capturedPhoto || coordinates
-        ? "O item foi registrado com foto e recursos nativos para demonstração."
-        : "O item foi registrado localmente para demonstração.",
-    );
-    setForm({ title: "", category: "", location: "", description: "", contact: "", date: "" });
-    setCapturedPhoto(null);
-    setCoordinates(null);
-    setShowCamera(false);
+    try {
+      setSubmitting(true);
+      setErrors({});
+      const storedItem = await addItem(result.data, user?.name ?? "Usuário local");
+      Alert.alert(
+        "Cadastro realizado",
+        capturedPhoto || coordinates
+          ? "O item foi salvo no dispositivo com foto e recursos nativos para demonstração."
+          : "O item foi salvo no armazenamento local do dispositivo.",
+        [
+          {
+            text: "Ver item",
+            onPress: () => router.replace({ pathname: "/item/[id]", params: { id: storedItem.id } } as never),
+          },
+          {
+            text: "Continuar",
+            style: "cancel",
+          },
+        ],
+      );
+      setForm({ title: "", category: "", location: "", description: "", contact: "", date: "" });
+      setCapturedPhoto(null);
+      setCoordinates(null);
+      setShowCamera(false);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -203,7 +225,7 @@ export default function CreateScreen() {
             </View>
           ) : null}
 
-          <PrimaryButton title="Salvar cadastro" onPress={handleSubmit} />
+          <PrimaryButton title={submitting ? "Salvando..." : "Salvar cadastro"} onPress={handleSubmit} />
         </View>
       </ScrollView>
     </ScreenContainer>

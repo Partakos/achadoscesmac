@@ -2,18 +2,19 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 
 import { ScreenContainer } from "@/components/screen-container";
-import { mockItems } from "@/data/mock-items";
+import { useItems } from "@/providers/items-provider";
 
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const item = mockItems.find((entry) => entry.id === id);
+  const { findItemById } = useItems();
+  const item = findItemById(id);
 
   if (!item) {
     return (
       <ScreenContainer className="items-center justify-center px-6">
         <Text className="text-2xl font-bold text-foreground">Item não encontrado</Text>
         <Text className="mt-3 text-center text-base leading-6 text-muted">
-          O registro solicitado não está disponível na lista local desta demonstração.
+          O registro solicitado não está disponível no armazenamento local desta demonstração.
         </Text>
       </ScreenContainer>
     );

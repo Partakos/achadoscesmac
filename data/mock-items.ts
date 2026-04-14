@@ -1,4 +1,4 @@
-import { LostItem } from "@/types/item";
+import type { LostItem } from "@/types/item";
 
 export const categories = ["Todos", "Documentos", "Eletrônicos", "Acessórios", "Materiais", "Outros"];
 

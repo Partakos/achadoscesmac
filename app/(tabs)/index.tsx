@@ -1,15 +1,19 @@
 import { router } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 
+import { ItemCard } from "@/components/item-card";
 import { PrimaryButton } from "@/components/primary-button";
 import { ScreenContainer } from "@/components/screen-container";
-import { ItemCard } from "@/components/item-card";
-import { mockItems } from "@/data/mock-items";
+import { getTopCategory, getTopLocation } from "@/lib/items";
+import { useItems } from "@/providers/items-provider";
 import { useSession } from "@/providers/session-provider";
 
 export default function HomeScreen() {
   const { user } = useSession();
-  const recentItems = mockItems.slice(0, 3);
+  const { items } = useItems();
+  const recentItems = items.slice(0, 3);
+  const waitingItems = items.filter((item) => item.status === "Aguardando devolução").length;
+  const returnedItems = items.filter((item) => item.status === "Devolvido").length;
 
   return (
     <ScreenContainer className="px-5 pt-4">
@@ -25,18 +29,18 @@ export default function HomeScreen() {
 
           <View className="rounded-[28px] bg-primary p-5">
             <Text className="text-sm font-medium text-white/80">Resumo de hoje</Text>
-            <Text className="mt-2 text-4xl font-bold text-white">{mockItems.length} itens</Text>
+            <Text className="mt-2 text-4xl font-bold text-white">{items.length} itens</Text>
             <Text className="mt-2 text-sm leading-6 text-white/80">
-              {mockItems.filter((item) => item.status === "Aguardando devolução").length} aguardando contato e {mockItems.filter((item) => item.status === "Devolvido").length} já devolvidos.
+              {waitingItems} aguardando contato e {returnedItems} já devolvidos.
             </Text>
             <View className="mt-5 flex-row gap-3">
               <View className="flex-1 rounded-2xl bg-white/15 p-4">
                 <Text className="text-xs uppercase tracking-[1px] text-white/80">Mais comum</Text>
-                <Text className="mt-2 text-lg font-semibold text-white">Documentos</Text>
+                <Text className="mt-2 text-lg font-semibold text-white">{getTopCategory(items)}</Text>
               </View>
               <View className="flex-1 rounded-2xl bg-white/15 p-4">
                 <Text className="text-xs uppercase tracking-[1px] text-white/80">Ponto crítico</Text>
-                <Text className="mt-2 text-lg font-semibold text-white">Bloco B</Text>
+                <Text className="mt-2 text-lg font-semibold text-white">{getTopLocation(items)}</Text>
               </View>
             </View>
           </View>
@@ -53,7 +57,7 @@ export default function HomeScreen() {
           <View className="gap-4">
             <View className="flex-row items-center justify-between">
               <Text className="text-xl font-semibold text-foreground">Registros recentes</Text>
-              <Text className="text-sm font-medium text-primary">Atualizado agora</Text>
+              <Text className="text-sm font-medium text-primary">Persistidos no dispositivo</Text>
             </View>
             <View className="gap-3">
               {recentItems.map((item) => (

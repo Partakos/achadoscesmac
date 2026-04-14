@@ -2,16 +2,18 @@ import { useMemo, useState } from "react";
 import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { router } from "expo-router";
 
-import { ScreenContainer } from "@/components/screen-container";
 import { ItemCard } from "@/components/item-card";
-import { categories, mockItems } from "@/data/mock-items";
+import { ScreenContainer } from "@/components/screen-container";
+import { categories } from "@/data/mock-items";
+import { useItems } from "@/providers/items-provider";
 
 export default function ItemsScreen() {
+  const { items } = useItems();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Todos");
 
   const filteredItems = useMemo(() => {
-    return mockItems.filter((item) => {
+    return items.filter((item) => {
       const matchesQuery =
         item.title.toLowerCase().includes(query.toLowerCase()) ||
         item.location.toLowerCase().includes(query.toLowerCase()) ||
@@ -19,7 +21,7 @@ export default function ItemsScreen() {
       const matchesCategory = selectedCategory === "Todos" || item.category === selectedCategory;
       return matchesQuery && matchesCategory;
     });
-  }, [query, selectedCategory]);
+  }, [items, query, selectedCategory]);
 
   return (
     <ScreenContainer className="px-5 pt-4">
@@ -65,7 +67,7 @@ export default function ItemsScreen() {
           <View className="rounded-3xl border border-dashed border-border bg-surface p-6">
             <Text className="text-lg font-semibold text-foreground">Nenhum item encontrado</Text>
             <Text className="mt-2 text-sm leading-6 text-muted">
-              Tente ajustar a busca ou escolher outra categoria para localizar um registro.
+              Tente ajustar a busca ou escolha outra categoria para localizar um registro.
             </Text>
           </View>
         }

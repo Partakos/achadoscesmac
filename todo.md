@@ -14,3 +14,4 @@
 - [x] Atualizar branding do aplicativo com ícone próprio
 - [x] Validar tipagem, lint e testes essenciais
 - [x] Salvar checkpoint final e orientar publicação/apresentação
+- [x] Conectar persistência local para manter cadastros entre sessões
