@@ -1,21 +1,24 @@
-import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { router } from "expo-router";
+import { useState } from "react";
 
 import { PrimaryButton } from "@/components/primary-button";
-import { TextField } from "@/components/text-field";
 import { ScreenContainer } from "@/components/screen-container";
-import { useSession } from "@/providers/session-provider";
+import { TextField } from "@/components/text-field";
 import { loginSchema } from "@/lib/validation/forms";
+import { useSession } from "@/providers/session-provider";
+
+type FormMode = "login" | "register";
 
 export default function LoginScreen() {
-  const { login } = useSession();
+  const { login, register } = useSession();
+  const [mode, setMode] = useState<FormMode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string; auth?: string }>({});
   const [submitting, setSubmitting] = useState(false);
 
-  async function handleLogin() {
+  async function handleSubmit() {
     const result = loginSchema.safeParse({ email, password });
 
     if (!result.success) {
@@ -23,6 +26,7 @@ export default function LoginScreen() {
       setErrors({
         email: fieldErrors.email?.[0],
         password: fieldErrors.password?.[0],
+        auth: undefined,
       });
       return;
     }
@@ -30,15 +34,32 @@ export default function LoginScreen() {
     setErrors({});
     setSubmitting(true);
 
-    const name = result.data.email
-      .split("@")[0]
-      .replace(/[._-]/g, " ")
-      .replace(/\w/g, (char) => char.toUpperCase());
+    try {
+      if (mode === "login") {
+        await login(result.data);
+        router.replace("/(tabs)");
+        return;
+      }
 
-    await login({ name, email: result.data.email });
-    router.replace("/(tabs)");
-    setSubmitting(false);
+      const registerResult = await register(result.data);
+      if (registerResult === "confirm_email") {
+        Alert.alert(
+          "Conta criada",
+          "O Supabase criou a conta, mas o projeto está exigindo confirmação por e-mail antes do primeiro login.",
+        );
+        setMode("login");
+        return;
+      }
+
+      router.replace("/(tabs)");
+    } catch (error) {
+      setErrors({ auth: error instanceof Error ? error.message : "Não foi possível autenticar no Supabase." });
+    } finally {
+      setSubmitting(false);
+    }
   }
+
+  const isLogin = mode === "login";
 
   return (
     <ScreenContainer className="bg-background px-6">
@@ -52,13 +73,31 @@ export default function LoginScreen() {
               <View className="gap-2">
                 <Text className="text-4xl font-bold text-foreground">Campus Achados</Text>
                 <Text className="text-base leading-6 text-muted">
-                  Entre para consultar objetos perdidos, registrar novos achados e acompanhar os itens do campus.
+                  Entre com sua conta do Supabase para consultar objetos perdidos, cadastrar novos itens e sincronizar os registros na nuvem.
                 </Text>
               </View>
             </View>
 
             <View className="rounded-3xl border border-border bg-surface p-5">
-              <Text className="mb-5 text-lg font-semibold text-foreground">Acessar conta</Text>
+              <View className="mb-5 flex-row rounded-full bg-background p-1">
+                <TouchableOpacity
+                  onPress={() => setMode("login")}
+                  className={isLogin ? "flex-1 rounded-full bg-primary px-4 py-3" : "flex-1 rounded-full px-4 py-3"}
+                >
+                  <Text className={isLogin ? "text-center font-semibold text-white" : "text-center font-semibold text-muted"}>Entrar</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setMode("register")}
+                  className={!isLogin ? "flex-1 rounded-full bg-primary px-4 py-3" : "flex-1 rounded-full px-4 py-3"}
+                >
+                  <Text className={!isLogin ? "text-center font-semibold text-white" : "text-center font-semibold text-muted"}>Criar conta</Text>
+                </TouchableOpacity>
+              </View>
+
+              <Text className="mb-5 text-lg font-semibold text-foreground">
+                {isLogin ? "Acessar conta" : "Cadastrar nova conta"}
+              </Text>
+
               <View className="gap-4">
                 <TextField
                   label="E-mail"
@@ -77,13 +116,17 @@ export default function LoginScreen() {
                   placeholder="Mínimo de 6 caracteres"
                   error={errors.password}
                 />
-                <PrimaryButton title={submitting ? "Entrando..." : "Entrar"} onPress={handleLogin} />
+                {errors.auth ? <Text className="text-sm text-error">{errors.auth}</Text> : null}
+                <PrimaryButton
+                  title={submitting ? (isLogin ? "Entrando..." : "Criando conta...") : isLogin ? "Entrar com Supabase" : "Criar conta no Supabase"}
+                  onPress={handleSubmit}
+                />
               </View>
             </View>
 
             <View className="mt-6 rounded-2xl bg-[#DBEAFE] p-4">
               <Text className="text-sm leading-6 text-foreground">
-                Use qualquer e-mail válido e uma senha com pelo menos 6 caracteres para demonstrar o fluxo de autenticação local na apresentação.
+                Esta tela usa autenticação real com Supabase. Se o projeto estiver com confirmação de e-mail habilitada, o primeiro acesso pode exigir validação na caixa de entrada.
               </Text>
             </View>
           </View>
@@ -92,4 +135,3 @@ export default function LoginScreen() {
     </ScreenContainer>
   );
 }
-

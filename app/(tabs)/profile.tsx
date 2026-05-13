@@ -1,12 +1,15 @@
-import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { router } from "expo-router";
 
 import { PrimaryButton } from "@/components/primary-button";
 import { ScreenContainer } from "@/components/screen-container";
+import { useItems } from "@/providers/items-provider";
 import { useSession } from "@/providers/session-provider";
 
 export default function ProfileScreen() {
   const { user, logout } = useSession();
+  const { items } = useItems();
+  const waitingItems = items.filter((item) => item.status !== "Devolvido").length;
 
   async function handleLogout() {
     await logout();
@@ -29,11 +32,11 @@ export default function ProfileScreen() {
           <View className="mt-4 flex-row gap-3">
             <View className="flex-1 rounded-2xl bg-white/15 p-4">
               <Text className="text-xs text-white/75">Cadastros</Text>
-              <Text className="mt-2 text-2xl font-bold text-white">04</Text>
+              <Text className="mt-2 text-2xl font-bold text-white">{items.length}</Text>
             </View>
             <View className="flex-1 rounded-2xl bg-white/15 p-4">
               <Text className="text-xs text-white/75">Pendentes</Text>
-              <Text className="mt-2 text-2xl font-bold text-white">02</Text>
+              <Text className="mt-2 text-2xl font-bold text-white">{waitingItems}</Text>
             </View>
           </View>
         </View>
@@ -41,7 +44,7 @@ export default function ProfileScreen() {
         <View className="rounded-3xl border border-border bg-surface p-5">
           <Text className="text-lg font-semibold text-foreground">Sobre esta conta</Text>
           <Text className="mt-3 text-sm leading-6 text-muted">
-            A autenticação desta versão é local, suficiente para demonstrar a navegação, os componentes e o fluxo principal do aplicativo sem depender de back-end.
+            Esta versão usa autenticação real com Supabase e mantém o CRUD dos itens sincronizado por usuário no back-end.
           </Text>
         </View>
 
@@ -50,4 +53,3 @@ export default function ProfileScreen() {
     </ScreenContainer>
   );
 }
-

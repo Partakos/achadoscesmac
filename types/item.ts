@@ -11,3 +11,5 @@ export type LostItem = {
   accentColor: string;
 };
 
+export const itemStatuses = ["Aguardando devolução", "Em triagem", "Devolvido"] as const;
+export type ItemStatus = (typeof itemStatuses)[number];

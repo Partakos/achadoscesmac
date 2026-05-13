@@ -19,3 +19,12 @@
 - [x] Orientar execução local do projeto no Android Studio e emulador Android
 - [x] Diagnosticar arquivo enviado e orientar execução no emulador do Android Studio
 - [x] Corrigir ausência de layout/estilização no app Android em execução local
+- [x] Esclarecer impacto da correção de layout na explicação da apresentação
+- [x] Selecionar 5 a 8 arquivos-chave e explicar trechos importantes do código para apresentação ao professor
+- [x] Produzir documento único com persona, jornada do usuário, fluxo de navegação e decisões de UX
+- [x] Comparar Supabase e Firebase para escolher o back-end mais adequado ao Campus Achados
+- [x] Integrar autenticação real com Supabase
+- [x] Implementar CRUD completo de itens com Supabase
+- [x] Substituir persistência local por leitura e escrita no back-end
+- [x] Configurar variáveis e cliente do Supabase no app Expo
+- [x] Validar fluxo completo com login, cadastro, listagem, detalhe, edição e exclusão

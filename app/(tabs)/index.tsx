@@ -1,5 +1,5 @@
-import { router } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
+import { router } from "expo-router";
 
 import { ItemCard } from "@/components/item-card";
 import { PrimaryButton } from "@/components/primary-button";
@@ -23,7 +23,7 @@ export default function HomeScreen() {
             <Text className="text-sm font-medium uppercase tracking-[1px] text-primary">Bem-vindo</Text>
             <Text className="text-3xl font-bold text-foreground">Olá, {user?.name ?? "Visitante"}</Text>
             <Text className="text-base leading-6 text-muted">
-              Consulte objetos encontrados, cadastre novos itens e acompanhe os últimos registros feitos no campus.
+              Consulte objetos encontrados, cadastre novos itens e acompanhe os últimos registros sincronizados com o campus.
             </Text>
           </View>
 
@@ -57,7 +57,7 @@ export default function HomeScreen() {
           <View className="gap-4">
             <View className="flex-row items-center justify-between">
               <Text className="text-xl font-semibold text-foreground">Registros recentes</Text>
-              <Text className="text-sm font-medium text-primary">Persistidos no dispositivo</Text>
+              <Text className="text-sm font-medium text-primary">Sincronizados no Supabase</Text>
             </View>
             <View className="gap-3">
               {recentItems.map((item) => (
@@ -75,4 +75,3 @@ export default function HomeScreen() {
     </ScreenContainer>
   );
 }
-

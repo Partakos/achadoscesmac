@@ -1,0 +1,5 @@
+Projeto Supabase em uso: Partakos's Project (qjlqsneewritlkksrlqe).
+Acesso confirmado no painel web.
+Script SQL para criar public.items e políticas RLS foi executado com retorno visual de sucesso ('Success. No rows returned').
+Estrutura criada: tabela public.items com user_id referenciando auth.users e políticas de select/insert/update/delete por auth.uid().
+Próximo passo: integrar o cliente Supabase no app Expo, migrar SessionProvider para auth real e ItemsProvider para CRUD remoto.

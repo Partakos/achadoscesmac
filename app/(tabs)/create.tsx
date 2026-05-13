@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
 import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { router } from "expo-router";
+import { useRef, useState } from "react";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Location from "expo-location";
 
@@ -115,15 +115,21 @@ export default function CreateScreen() {
       return;
     }
 
+    if (!user) {
+      Alert.alert("Sessão expirada", "Entre novamente antes de cadastrar um item no Supabase.");
+      router.replace("/login");
+      return;
+    }
+
     try {
       setSubmitting(true);
       setErrors({});
-      const storedItem = await addItem(result.data, user?.name ?? "Usuário local");
+      const storedItem = await addItem(result.data, user.name);
       Alert.alert(
         "Cadastro realizado",
         capturedPhoto || coordinates
-          ? "O item foi salvo no dispositivo com foto e recursos nativos para demonstração."
-          : "O item foi salvo no armazenamento local do dispositivo.",
+          ? "O item foi salvo no Supabase. Foto e GPS foram usados na demonstração do fluxo mobile, e o registro textual já está sincronizado no back-end."
+          : "O item foi salvo e sincronizado com o Supabase.",
         [
           {
             text: "Ver item",
@@ -139,6 +145,8 @@ export default function CreateScreen() {
       setCapturedPhoto(null);
       setCoordinates(null);
       setShowCamera(false);
+    } catch (error) {
+      Alert.alert("Erro ao salvar", error instanceof Error ? error.message : "Não foi possível salvar o item no Supabase.");
     } finally {
       setSubmitting(false);
     }
@@ -151,7 +159,7 @@ export default function CreateScreen() {
           <View className="gap-2">
             <Text className="text-3xl font-bold text-foreground">Cadastrar item</Text>
             <Text className="text-base leading-6 text-muted">
-              Registre um objeto encontrado com informações claras para facilitar a devolução.
+              Registre um objeto encontrado com informações claras para facilitar a devolução e sincronizar o cadastro com o Supabase.
             </Text>
           </View>
 
@@ -186,7 +194,7 @@ export default function CreateScreen() {
           <View className="rounded-3xl bg-[#EFF6FF] p-5">
             <Text className="text-base font-semibold text-foreground">Recursos nativos conectados</Text>
             <Text className="mt-2 text-sm leading-6 text-muted">
-              Use a câmera para registrar uma foto do item e o GPS para preencher rapidamente a localização atual.
+              Use a câmera para registrar uma foto do item e o GPS para preencher rapidamente a localização atual antes de enviar o cadastro ao Supabase.
             </Text>
             <View className="mt-4 flex-row gap-3">
               <View className="flex-1">
@@ -225,10 +233,9 @@ export default function CreateScreen() {
             </View>
           ) : null}
 
-          <PrimaryButton title={submitting ? "Salvando..." : "Salvar cadastro"} onPress={handleSubmit} />
+          <PrimaryButton title={submitting ? "Salvando..." : "Salvar cadastro no Supabase"} onPress={handleSubmit} />
         </View>
       </ScrollView>
     </ScreenContainer>
   );
 }
-

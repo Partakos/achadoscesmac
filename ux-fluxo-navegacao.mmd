@@ -1,0 +1,18 @@
+flowchart TD
+    A[Tela de Login] -->|Login válido| B[Abas principais]
+    A -->|Erro de validação| A
+    B --> C[Início]
+    B --> D[Itens]
+    B --> E[Cadastrar]
+    B --> F[Perfil]
+    C -->|Atalho| D
+    C -->|Atalho| E
+    D -->|Tocar em item| G[Detalhes do Item]
+    E -->|Validar formulário| E
+    E -->|Capturar foto| H[Câmera]
+    E -->|Obter localização| I[GPS]
+    H --> E
+    I --> E
+    E -->|Salvar item| G
+    F -->|Logout| A
+    G -->|Voltar| D

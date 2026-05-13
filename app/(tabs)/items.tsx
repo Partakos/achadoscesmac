@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
 import { FlatList, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { router } from "expo-router";
+import { useMemo, useState } from "react";
 
 import { ItemCard } from "@/components/item-card";
 import { ScreenContainer } from "@/components/screen-container";
@@ -8,7 +8,7 @@ import { categories } from "@/data/mock-items";
 import { useItems } from "@/providers/items-provider";
 
 export default function ItemsScreen() {
-  const { items } = useItems();
+  const { items, isLoading } = useItems();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Todos");
 
@@ -28,7 +28,7 @@ export default function ItemsScreen() {
       <View className="mb-5 gap-2">
         <Text className="text-3xl font-bold text-foreground">Itens encontrados</Text>
         <Text className="text-base leading-6 text-muted">
-          Use a busca e os filtros para localizar objetos registrados no campus.
+          Use a busca e os filtros para localizar objetos sincronizados com o Supabase.
         </Text>
       </View>
 
@@ -55,24 +55,32 @@ export default function ItemsScreen() {
         })}
       </View>
 
-      <FlatList
-        data={filteredItems}
-        keyExtractor={(item) => item.id}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 120, gap: 12 }}
-        renderItem={({ item }) => (
-          <ItemCard item={item} onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } } as never)} />
-        )}
-        ListEmptyComponent={
-          <View className="rounded-3xl border border-dashed border-border bg-surface p-6">
-            <Text className="text-lg font-semibold text-foreground">Nenhum item encontrado</Text>
-            <Text className="mt-2 text-sm leading-6 text-muted">
-              Tente ajustar a busca ou escolha outra categoria para localizar um registro.
-            </Text>
-          </View>
-        }
-      />
+      {isLoading ? (
+        <View className="rounded-3xl border border-dashed border-border bg-surface p-6">
+          <Text className="text-lg font-semibold text-foreground">Carregando registros</Text>
+          <Text className="mt-2 text-sm leading-6 text-muted">
+            Buscando seus itens no Supabase para montar a listagem.
+          </Text>
+        </View>
+      ) : (
+        <FlatList
+          data={filteredItems}
+          keyExtractor={(item) => item.id}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: 120, gap: 12 }}
+          renderItem={({ item }) => (
+            <ItemCard item={item} onPress={() => router.push({ pathname: "/item/[id]", params: { id: item.id } } as never)} />
+          )}
+          ListEmptyComponent={
+            <View className="rounded-3xl border border-dashed border-border bg-surface p-6">
+              <Text className="text-lg font-semibold text-foreground">Nenhum item encontrado</Text>
+              <Text className="mt-2 text-sm leading-6 text-muted">
+                Tente ajustar a busca ou crie seu primeiro registro no Supabase para aparecer aqui.
+              </Text>
+            </View>
+          }
+        />
+      )}
     </ScreenContainer>
   );
 }
-
