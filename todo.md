@@ -28,3 +28,9 @@
 - [x] Substituir persistência local por leitura e escrita no back-end
 - [x] Configurar variáveis e cliente do Supabase no app Expo
 - [x] Validar fluxo completo com login, cadastro, listagem, detalhe, edição e exclusão
+- [ ] Reiniciar o servidor de desenvolvimento após interrupção reportada pelo usuário
+- [ ] Diagnosticar mensagem de configuração ausente do Supabase no clone local do app
+- [ ] Esclarecer como entrar no app para testes quando não há usuário pré-criado
+- [ ] Investigar aviso de SafeAreaView depreciado no runtime
+- [x] Ajustar os textos da interface para remover menções desnecessárias ao Supabase sem alterar a lógica do app
+- [x] Preparar uma explicação clara do código com foco em autenticação, CRUD e integração com Supabase

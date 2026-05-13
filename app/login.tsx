@@ -73,7 +73,7 @@ export default function LoginScreen() {
               <View className="gap-2">
                 <Text className="text-4xl font-bold text-foreground">Campus Achados</Text>
                 <Text className="text-base leading-6 text-muted">
-                  Entre com sua conta do Supabase para consultar objetos perdidos, cadastrar novos itens e sincronizar os registros na nuvem.
+                  Entre com sua conta para consultar objetos perdidos, cadastrar novos itens e sincronizar os registros na nuvem.
                 </Text>
               </View>
             </View>
@@ -90,12 +90,12 @@ export default function LoginScreen() {
                   onPress={() => setMode("register")}
                   className={!isLogin ? "flex-1 rounded-full bg-primary px-4 py-3" : "flex-1 rounded-full px-4 py-3"}
                 >
-                  <Text className={!isLogin ? "text-center font-semibold text-white" : "text-center font-semibold text-muted"}>Criar conta</Text>
+                  <Text className={!isLogin ? "text-center font-semibold text-white" : "text-center font-semibold text-muted"}>Cadastrar</Text>
                 </TouchableOpacity>
               </View>
 
               <Text className="mb-5 text-lg font-semibold text-foreground">
-                {isLogin ? "Acessar conta" : "Cadastrar nova conta"}
+                {isLogin ? "Acessar conta" : "Criar conta"}
               </Text>
 
               <View className="gap-4">
@@ -118,7 +118,7 @@ export default function LoginScreen() {
                 />
                 {errors.auth ? <Text className="text-sm text-error">{errors.auth}</Text> : null}
                 <PrimaryButton
-                  title={submitting ? (isLogin ? "Entrando..." : "Criando conta...") : isLogin ? "Entrar com Supabase" : "Criar conta no Supabase"}
+                  title={submitting ? (isLogin ? "Entrando..." : "Criando conta...") : isLogin ? "Entrar" : "Criar conta"}
                   onPress={handleSubmit}
                 />
               </View>
@@ -126,7 +126,7 @@ export default function LoginScreen() {
 
             <View className="mt-6 rounded-2xl bg-[#DBEAFE] p-4">
               <Text className="text-sm leading-6 text-foreground">
-                Esta tela usa autenticação real com Supabase. Se o projeto estiver com confirmação de e-mail habilitada, o primeiro acesso pode exigir validação na caixa de entrada.
+                Esta tela usa autenticação real. Se o projeto estiver com confirmação de e-mail habilitada, o primeiro acesso pode exigir validação na caixa de entrada.
               </Text>
             </View>
           </View>

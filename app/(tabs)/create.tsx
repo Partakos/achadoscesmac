@@ -159,7 +159,7 @@ export default function CreateScreen() {
           <View className="gap-2">
             <Text className="text-3xl font-bold text-foreground">Cadastrar item</Text>
             <Text className="text-base leading-6 text-muted">
-              Registre um objeto encontrado com informações claras para facilitar a devolução e sincronizar o cadastro com o Supabase.
+              Registre um objeto encontrado com informações claras para facilitar a devolução e sincronizar o cadastro do aplicativo.
             </Text>
           </View>
 
@@ -194,7 +194,7 @@ export default function CreateScreen() {
           <View className="rounded-3xl bg-[#EFF6FF] p-5">
             <Text className="text-base font-semibold text-foreground">Recursos nativos conectados</Text>
             <Text className="mt-2 text-sm leading-6 text-muted">
-              Use a câmera para registrar uma foto do item e o GPS para preencher rapidamente a localização atual antes de enviar o cadastro ao Supabase.
+              Use a câmera para registrar uma foto do item e o GPS para preencher rapidamente a localização atual antes de enviar o cadastro.
             </Text>
             <View className="mt-4 flex-row gap-3">
               <View className="flex-1">
@@ -233,7 +233,7 @@ export default function CreateScreen() {
             </View>
           ) : null}
 
-          <PrimaryButton title={submitting ? "Salvando..." : "Salvar cadastro no Supabase"} onPress={handleSubmit} />
+          <PrimaryButton title={submitting ? "Salvando..." : "Salvar cadastro"} onPress={handleSubmit} />
         </View>
       </ScrollView>
     </ScreenContainer>
