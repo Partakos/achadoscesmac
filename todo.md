@@ -34,3 +34,5 @@
 - [ ] Investigar aviso de SafeAreaView depreciado no runtime
 - [x] Ajustar os textos da interface para remover menções desnecessárias ao Supabase sem alterar a lógica do app
 - [x] Preparar uma explicação clara do código com foco em autenticação, CRUD e integração com Supabase
+- [x] Montar cronograma de apresentação focado apenas na última atualização mais útil do app
+- [x] Gerar documento Word com o tutorial da apresentação da última atualização útil do app
